@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD — College Placement Portal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+  :root {
+    --bg: #0c0f1a;
+    --surface: #12172b;
+    --surface2: #1a2240;
+    --accent: #4f8cff;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --border: rgba(79,140,255,0.15);
+    --glow: rgba(79,140,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .doc-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 48px;
+    margin-bottom: 56px;
+    position: relative;
+  }
+
+  .doc-header::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    left: -100px;
+    width: 500px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(79,140,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .tag-line {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tag-line::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 28px;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .meta-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* SECTION HEADERS */
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  h2 .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(79,140,255,0.1);
+    border: 1px solid rgba(79,140,255,0.2);
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* PHASE CARDS */
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .phase-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--phase-color, var(--accent)), transparent);
+  }
+
+  .phase-card:hover {
+    border-color: rgba(79,140,255,0.3);
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .phase-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .phase-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* SKILLS TAGS */
+  .skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid;
+    letter-spacing: 0.5px;
+  }
+
+  .skill-tag.html { background: rgba(228,77,38,0.1); border-color: rgba(228,77,38,0.3); color: #f97316; }
+  .skill-tag.css { background: rgba(38,77,228,0.1); border-color: rgba(38,77,228,0.3); color: #60a5fa; }
+  .skill-tag.js { background: rgba(234,179,8,0.1); border-color: rgba(234,179,8,0.3); color: #fbbf24; }
+  .skill-tag.php { background: rgba(119,123,180,0.1); border-color: rgba(119,123,180,0.3); color: #a78bfa; }
+  .skill-tag.mysql { background: rgba(0,148,220,0.1); border-color: rgba(0,148,220,0.3); color: #38bdf8; }
+  .skill-tag.ux { background: rgba(52,211,153,0.1); border-color: rgba(52,211,153,0.3); color: #34d399; }
+  .skill-tag.sec { background: rgba(248,113,113,0.1); border-color: rgba(248,113,113,0.3); color: #f87171; }
+
+  /* DELIVERABLES / FEATURE LISTS */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .feature-item {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--phase-color, var(--accent));
+    font-size: 13.5px;
+  }
+
+  .feature-item strong {
+    display: block;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+
+  .feature-item span {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* DB SCHEMA */
+  .schema-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 20px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .schema-table th {
+    text-align: left;
+    padding: 8px 12px;
+    background: rgba(79,140,255,0.1);
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .schema-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  .schema-table tr:last-child td { border-bottom: none; }
+
+  .schema-table .col-name { color: #fbbf24; }
+  .schema-table .col-type { color: #34d399; }
+  .schema-table .col-note { color: var(--muted); font-size: 11px; }
+
+  /* INFO BOXES */
+  .info-box {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    border-left: 3px solid;
+    font-size: 13.5px;
+  }
+
+  .info-box.design {
+    background: rgba(167,139,250,0.07);
+    border-color: var(--accent2);
+  }
+
+  .info-box.security {
+    background: rgba(248,113,113,0.07);
+    border-color: var(--danger);
+  }
+
+  .info-box.note {
+    background: rgba(251,191,36,0.07);
+    border-color: var(--warn);
+  }
+
+  .info-box-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .info-box.design .info-box-title { color: var(--accent2); }
+  .info-box.security .info-box-title { color: var(--danger); }
+  .info-box.note .info-box-title { color: var(--warn); }
+
+  ul.clean {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  ul.clean li {
+    padding-left: 20px;
+    position: relative;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  ul.clean li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* SECTION DIVIDERS */
+  .section-block {
+    margin-bottom: 56px;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  /* OVERVIEW CARDS */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .overview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .overview-card .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .overview-card .label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* FOLDER STRUCTURE */
+  .folder-tree {
+    background: #080b14;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+
+  .folder-tree .dir { color: var(--accent); }
+  .folder-tree .file { color: var(--muted); }
+  .folder-tree .comment { color: #2d5a3d; }
+
+  /* ROLE BADGES */
+  .role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+
+  .role-badge.admin { background: rgba(248,113,113,0.15); border: 1px solid rgba(248,113,113,0.3); color: #f87171; }
+  .role-badge.student { background: rgba(79,140,255,0.15); border: 1px solid rgba(79,140,255,0.3); color: var(--accent); }
+  .role-badge.tpo { background: rgba(52,211,153,0.15); border: 1px solid rgba(52,211,153,0.3); color: var(--accent3); }
+
+  /* PRINT */
+  @media print {
+    body { background: white; color: black; }
+    .phase-card { border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div class="tag-line">Product Requirements Document</div>
+    <h1>College<br><span>Placement Portal</span></h1>
+    <p style="color:var(--muted); max-width:560px; font-size:14px; margin-top:12px;">
+      A full-stack, database-driven multi-tiered web application for managing campus recruitment drives, student applications, and placement outcomes — built with HTML, CSS, JavaScript, PHP & MySQL.
+    </p>
+    <div class="doc-meta">
+      <div class="meta-item">
+        <span class="meta-label">Project Type</span>
+        <span class="meta-value">Open Ended Experiment (M4.01)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Stack</span>
+        <span class="meta-value">HTML · CSS · JS · PHP · MySQL</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Roles</span>
+        <span class="meta-value">Admin · Student · TPO</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Version</span>
+        <span class="meta-value">PRD v1.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="section-block">
+    <h2><span class="section-num">00</span> Project Overview</h2>
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="num">3</div>
+        <div class="label">User Roles / Tiers</div>
+      </div>
+      <div class="overview-card">
+        <div class="num">7</div>
+        <div class="label">DB Tables</div>
+      </div>
+      <div class="overview-card">
+        <div class="num">5</div>
+        <div class="label">Dev Phases</div>
+      </div>
+      <div class="overview-card">
+        <div class="num">5</div>
+        <div class="label">Core Technologies</div>
+      </div>
+    </div>
+    <p style="color:var(--muted); font-size:14px; max-width:680px;">
+      The portal replaces manual placement coordination with a structured digital workflow. Students browse and apply to eligible drives; admins manage companies, rounds, and results; TPO teachers monitor department-wise stats — all through role-separated dashboards backed by a normalized MySQL database.
+    </p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- USER ROLES -->
+  <div class="section-block">
+    <h2><span class="section-num">01</span> User Roles & Permissions</h2>
+
+    <div style="margin-bottom:24px;">
+      <span class="role-badge admin">⬤ Admin</span>
+      <span class="role-badge student">⬤ Student</span>
+      <span class="role-badge tpo">⬤ TPO / Teacher</span>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-item" style="--phase-color:#f87171">
+        <strong>Admin</strong>
+        <span>Full system control. Manages companies, drives, rounds, results, and all users. Generates placement reports.</span>
+      </div>
+      <div class="feature-item" style="--phase-color:#4f8cff">
+        <strong>Student</strong>
+        <span>Registers, builds profile, uploads resume, browses eligible drives, applies, and tracks application status round-by-round.</span>
+      </div>
+      <div class="feature-item" style="--phase-color:#34d399">
+        <strong>TPO / Teacher</strong>
+        <span>Read-only analytics role. Views department placement stats, placed vs. pending breakdown, eligible vs. applied counts.</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- DATABASE SCHEMA -->
+  <div class="section-block">
+    <h2><span class="section-num">02</span> Database Schema (MySQL)</h2>
+
+    <h3>users</h3>
+    <table class="schema-table">
+      <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+      <tr><td class="col-name">id</td><td class="col-type">INT PK AI</td><td class="col-note">Primary key</td></tr>
+      <tr><td class="col-name">name</td><td class="col-type">VARCHAR(100)</td><td class="col-note">Full name</td></tr>
+      <tr><td class="col-name">email</td><td class="col-type">VARCHAR(150) UNIQUE</td><td class="col-note">Login identifier</td></tr>
+      <tr><td class="col-name">password</td><td class="col-type">VARCHAR(255)</td><td class="col-note">bcrypt hash</td></tr>
+      <tr><td class="col-name">role</td><td class="col-type">ENUM('admin','student','tpo')</td><td class="col-note">Controls dashboard routing</td></tr>
+      <tr><td class="col-name">department</td><td class="col-type">VARCHAR(50)</td><td class="col-note">CS / IT / ECE etc.</td></tr>
+      <tr><td class="col-name">created_at</td><td class="col-type">TIMESTAMP</td><td class="col-note">Auto-set on insert</td></tr>
+    </table>
+
+    <h3>students</h3>
+    <table class="schema-table">
+      <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+      <tr><td class="col-name">user_id</td><td class="col-type">INT FK → users</td><td class="col-note">1:1 with users</td></tr>
+      <tr><td class="col-name">reg_no</td><td class="col-type">VARCHAR(20) UNIQUE</td><td class="col-note">College register number</td></tr>
+      <tr><td class="col-name">cgpa</td><td class="col-type">DECIMAL(4,2)</td><td class="col-note">Used for eligibility filtering</td></tr>
+      <tr><td class="col-name">backlogs</td><td class="col-type">INT DEFAULT 0</td><td class="col-note">Active backlogs count</td></tr>
+      <tr><td class="col-name">tenth_pct</td><td class="col-type">DECIMAL(5,2)</td><td class="col-note">10th marks percentage</td></tr>
+      <tr><td class="col-name">twelth_pct</td><td class="col-type">DECIMAL(5,2)</td><td class="col-note">12th marks percentage</td></tr>
+      <tr><td class="col-name">skills</td><td class="col-type">TEXT</td><td class="col-note">Comma-separated or JSON</td></tr>
+      <tr><td class="col-name">resume_path</td><td class="col-type">VARCHAR(255)</td><td class="col-note">Relative path to uploaded PDF</td></tr>
+    </table>
+
+    <h3>companies</h3>
+    <table class="schema-table">
+      <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+      <tr><td class="col-name">id</td><td class="col-type">INT PK AI</td><td class="col-note"></td></tr>
+      <tr><td class="col-name">name</td><td class="col-type">VARCHAR(100)</td><td class="col-note"></td></tr>
+      <tr><td class="col-name">logo_path</td><td class="col-type">VARCHAR(255)</td><td class="col-note">Optional company logo upload</td></tr>
+      <tr><td class="col-name">description</td><td class="col-type">TEXT</td><td class="col-note">About the company</td></tr>
+      <tr><td class="col-name">job_role</td><td class="col-type">VARCHAR(100)</td><td class="col-note">e.g. Software Engineer</td></tr>
+      <tr><td class="col-name">package_lpa</td><td class="col-type">DECIMAL(5,2)</td><td class="col-note">CTC in LPA</td></tr>
+      <tr><td class="col-name">min_cgpa</td><td class="col-type">DECIMAL(4,2)</td><td class="col-note">Eligibility threshold</td></tr>
+      <tr><td class="col-name">max_backlogs</td><td class="col-type">INT DEFAULT 0</td><td class="col-note">0 = no backlogs allowed</td></tr>
+    </table>
+
+    <h3>drives</h3>
+    <table class="schema-table">
+      <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+      <tr><td class="col-name">id</td><td class="col-type">INT PK AI</td><td class="col-note"></td></tr>
+      <tr><td class="col-name">company_id</td><td class="col-type">INT FK → companies</td><td class="col-note"></td></tr>
+      <tr><td class="col-name">drive_date</td><td class="col-type">DATE</td><td class="col-note"></td></tr>
+      <tr><td class="col-name">venue</td><td class="col-type">VARCHAR(150)</td><td class="col-note"></td></tr>
+      <tr><td class="col-name">status</td><td class="col-type">ENUM('upcoming','ongoing','closed')</td><td class="col-note">Controls visibility & apply button</td></tr>
+      <tr><td class="col-name">last_apply_date</td><td class="col-type">DATE</td><td class="col-note">Application deadline</td></tr>
+    </table>
+
+    <h3>applications</h3>
+    <table class="schema-table">
+      <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+      <tr><td class="col-name">id</td><td class="col-type">INT PK AI</td><td class="col-note"></td></tr>
+      <tr><td class="col-name">student_id</td><td class="col-type">INT FK → students</td><td class="col-note"></td></tr>
+      <tr><td class="col-name">drive_id</td><td class="col-type">INT FK → drives</td><td class="col-note">Composite UNIQUE (student_id, drive_id)</td></tr>
+      <tr><td class="col-name">status</td><td class="col-type">ENUM('applied','shortlisted','rejected','placed')</td><td class="col-note">Overall application status</td></tr>
+      <tr><td class="col-name">applied_at</td><td class="col-type">TIMESTAMP</td><td class="col-note"></td></tr>
+    </table>
+
+    <h3>rounds & results</h3>
+    <table class="schema-table">
+      <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+      <tr><td class="col-name">rounds.id</td><td class="col-type">INT PK AI</td><td class="col-note"></td></tr>
+      <tr><td class="col-name">rounds.drive_id</td><td class="col-type">INT FK → drives</td><td class="col-note"></td></tr>
+      <tr><td class="col-name">rounds.name</td><td class="col-type">VARCHAR(80)</td><td class="col-note">e.g. Aptitude, Technical, HR</td></tr>
+      <tr><td class="col-name">results.application_id</td><td class="col-type">INT FK → applications</td><td class="col-note"></td></tr>
+      <tr><td class="col-name">results.round_id</td><td class="col-type">INT FK → rounds</td><td class="col-note"></td></tr>
+      <tr><td class="col-name">results.status</td><td class="col-type">ENUM('pass','fail','pending')</td><td class="col-note"></td></tr>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PHASES -->
+  <div class="section-block">
+    <h2><span class="section-num">03</span> Development Phases</h2>
+
+    <!-- PHASE 1 -->
+    <div class="phase-card" style="--phase-color:#4f8cff">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Phase 1 — Project Setup & Database</div>
+          <div class="phase-subtitle">Foundation: environment, schema, and seed data</div>
+        </div>
+        <span class="phase-badge">Phase 01</span>
+      </div>
+
+      <h3>Skills Used</h3>
+      <div class="skills-row">
+        <span class="skill-tag mysql">MySQL</span>
+        <span class="skill-tag php">PHP</span>
+      </div>
+
+      <h3>Deliverables</h3>
+      <div class="feature-grid">
+        <div class="feature-item" style="--phase-color:#4f8cff">
+          <strong>Folder Structure</strong>
+          <span>Set up project directory with admin/, student/, tpo/, assets/, uploads/ folders</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#4f8cff">
+          <strong>db.php</strong>
+          <span>Reusable MySQLi connection with error handling and constants for host/user/pass/db</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#4f8cff">
+          <strong>schema.sql</strong>
+          <span>Full CREATE TABLE statements for all 7 tables with constraints, FK relations, and ENUMs</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#4f8cff">
+          <strong>seed.sql</strong>
+          <span>Sample data: 1 admin, 5 students, 2 companies, 2 drives, and some applications</span>
+        </div>
+      </div>
+
+      <div class="info-box note">
+        <div class="info-box-title">⚠ Note</div>
+        All PHP files use <code>require_once 'db.php'</code>. Never hardcode credentials anywhere else. Use <code>$_ENV</code> or a config constant file.
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase-card" style="--phase-color:#a78bfa">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Phase 2 — Authentication System</div>
+          <div class="phase-subtitle">Login, registration, session management, role routing</div>
+        </div>
+        <span class="phase-badge">Phase 02</span>
+      </div>
+
+      <h3>Skills Used</h3>
+      <div class="skills-row">
+        <span class="skill-tag php">PHP Sessions</span>
+        <span class="skill-tag mysql">MySQL</span>
+        <span class="skill-tag html">HTML Forms</span>
+        <span class="skill-tag css">CSS</span>
+        <span class="skill-tag js">JS Validation</span>
+        <span class="skill-tag sec">Password Hashing</span>
+      </div>
+
+      <h3>Deliverables</h3>
+      <div class="feature-grid">
+        <div class="feature-item" style="--phase-color:#a78bfa">
+          <strong>login.php</strong>
+          <span>Email + password form. Validates against DB. Sets $_SESSION['user_id'] and $_SESSION['role']. Redirects by role.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#a78bfa">
+          <strong>register.php</strong>
+          <span>Student self-registration. Creates users + students rows in a transaction. No admin/TPO self-signup.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#a78bfa">
+          <strong>logout.php</strong>
+          <span>session_destroy() and redirect to login.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#a78bfa">
+          <strong>auth_guard.php</strong>
+          <span>Reusable include — checks session and role. Include at top of every protected page.</span>
+        </div>
+      </div>
+
+      <div class="info-box security">
+        <div class="info-box-title">🔒 Security Requirements</div>
+        <ul class="clean">
+          <li>Use <code>password_hash()</code> with PASSWORD_BCRYPT — never store plaintext passwords</li>
+          <li>Use prepared statements (mysqli_prepare) on all DB queries — no string interpolation</li>
+          <li>Regenerate session ID after login with <code>session_regenerate_id(true)</code></li>
+          <li>Check role on every protected page — don't trust URL alone</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase-card" style="--phase-color:#34d399">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Phase 3 — Student Module</div>
+          <div class="phase-subtitle">Profile management, drive browsing, application flow</div>
+        </div>
+        <span class="phase-badge">Phase 03</span>
+      </div>
+
+      <h3>Skills Used</h3>
+      <div class="skills-row">
+        <span class="skill-tag php">PHP</span>
+        <span class="skill-tag mysql">MySQL JOINs</span>
+        <span class="skill-tag html">HTML</span>
+        <span class="skill-tag css">CSS</span>
+        <span class="skill-tag js">JS / Fetch API</span>
+        <span class="skill-tag ux">UX — File Upload</span>
+      </div>
+
+      <h3>Pages & Features</h3>
+      <div class="feature-grid">
+        <div class="feature-item" style="--phase-color:#34d399">
+          <strong>student/dashboard.php</strong>
+          <span>Stats summary: applied count, shortlisted count, placed status. Recent activity feed.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#34d399">
+          <strong>student/profile.php</strong>
+          <span>Edit CGPA, backlogs, marks, skills. Upload/replace resume PDF. Preview current resume link.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#34d399">
+          <strong>student/drives.php</strong>
+          <span>Browse open drives. Auto-filter: hide ineligible drives (CGPA/backlog check). Show package, role, date, deadline.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#34d399">
+          <strong>student/apply.php</strong>
+          <span>One-click apply with confirmation dialog. Prevent duplicate applications (UNIQUE constraint enforced at DB level too).</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#34d399">
+          <strong>student/my_applications.php</strong>
+          <span>Table of all applications with drive name, company, current status, round-by-round results.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#34d399">
+          <strong>Resume Upload Logic</strong>
+          <span>PHP $_FILES handling. Validate: PDF only, max 2MB, rename to student_id_timestamp.pdf. Store in uploads/resumes/.</span>
+        </div>
+      </div>
+
+      <div class="info-box design">
+        <div class="info-box-title">🎨 Frontend Direction — Student Dashboard</div>
+        <ul class="clean">
+          <li><strong>Aesthetic:</strong> Dark navy base with electric blue accents — "corporate-tech" feel, not student-project-bland</li>
+          <li><strong>Typography:</strong> Syne (headings) + DM Sans (body) — authoritative yet modern</li>
+          <li><strong>Drive cards:</strong> Glass-morphism cards with a colored left-border per company. Package in a prominent badge.</li>
+          <li><strong>Status indicators:</strong> Color-coded pills — Applied (blue), Shortlisted (amber), Placed (green), Rejected (red/muted)</li>
+          <li><strong>Animations:</strong> Staggered card reveals on page load using CSS animation-delay. Hover lifts on drive cards.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase-card" style="--phase-color:#f87171">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Phase 4 — Admin Module</div>
+          <div class="phase-subtitle">Full system management: companies, drives, rounds, results</div>
+        </div>
+        <span class="phase-badge">Phase 04</span>
+      </div>
+
+      <h3>Skills Used</h3>
+      <div class="skills-row">
+        <span class="skill-tag php">PHP CRUD</span>
+        <span class="skill-tag mysql">MySQL Aggregates</span>
+        <span class="skill-tag js">JS — Dynamic UI</span>
+        <span class="skill-tag html">HTML Tables</span>
+        <span class="skill-tag css">CSS</span>
+        <span class="skill-tag sec">Role Guard</span>
+      </div>
+
+      <h3>Pages & Features</h3>
+      <div class="feature-grid">
+        <div class="feature-item" style="--phase-color:#f87171">
+          <strong>admin/dashboard.php</strong>
+          <span>Global stats: total students, drives, placed count, upcoming drives. Quick-action buttons.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#f87171">
+          <strong>admin/companies.php</strong>
+          <span>Add / Edit / Delete companies. Upload logo. Set eligibility criteria (min CGPA, max backlogs, package).</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#f87171">
+          <strong>admin/drives.php</strong>
+          <span>Create drives linked to companies. Set date, venue, deadline, status. Toggle status upcoming → ongoing → closed.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#f87171">
+          <strong>admin/drive_detail.php</strong>
+          <span>View all applicants for a drive. See their CGPA, resume link, current round result. Bulk shortlist option.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#f87171">
+          <strong>admin/rounds.php</strong>
+          <span>Add rounds to a drive (Aptitude, GD, Technical, HR). Set dates. Update pass/fail per student per round.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#f87171">
+          <strong>admin/students.php</strong>
+          <span>View all students. Filter by dept, CGPA, placement status. View profile + resume. Manual status override.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#f87171">
+          <strong>admin/report.php</strong>
+          <span>Placed students list filterable by company/dept. Printable view. Summary count card per department.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#f87171">
+          <strong>admin/users.php</strong>
+          <span>Create TPO accounts. Reset student passwords. No self-delete of own admin account.</span>
+        </div>
+      </div>
+
+      <div class="info-box design">
+        <div class="info-box-title">🎨 Frontend Direction — Admin Dashboard</div>
+        <ul class="clean">
+          <li><strong>Aesthetic:</strong> Dense-data utilitarian layout — sidebar navigation, no wasted space. Think Vercel Dashboard energy.</li>
+          <li><strong>Sidebar:</strong> Fixed left sidebar with icon + label nav items. Active state with left-border glow. Collapses on mobile.</li>
+          <li><strong>Data tables:</strong> Striped rows, sticky header, sortable columns via JS. Inline action buttons (Edit / Delete / View) per row.</li>
+          <li><strong>Status toggles:</strong> Live AJAX status update — changing drive status doesn't reload the page.</li>
+          <li><strong>Modals:</strong> Add/Edit company and drive via modal overlay instead of separate page — faster workflow.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="phase-card" style="--phase-color:#fbbf24">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Phase 5 — TPO Module, Polish & Testing</div>
+          <div class="phase-subtitle">TPO analytics, UI refinement, security hardening, and final QA</div>
+        </div>
+        <span class="phase-badge">Phase 05</span>
+      </div>
+
+      <h3>Skills Used</h3>
+      <div class="skills-row">
+        <span class="skill-tag mysql">MySQL — GROUP BY / Aggregates</span>
+        <span class="skill-tag php">PHP</span>
+        <span class="skill-tag js">JS — Chart.js</span>
+        <span class="skill-tag css">CSS Responsive</span>
+        <span class="skill-tag ux">UX Testing</span>
+        <span class="skill-tag sec">Security Audit</span>
+      </div>
+
+      <h3>TPO Module</h3>
+      <div class="feature-grid">
+        <div class="feature-item" style="--phase-color:#fbbf24">
+          <strong>tpo/dashboard.php</strong>
+          <span>Department filter. Stats: total students, eligible for drives, applied, shortlisted, placed.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#fbbf24">
+          <strong>Placement Chart</strong>
+          <span>Bar/doughnut chart using Chart.js — placed vs. not placed per company or per dept.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#fbbf24">
+          <strong>Student List View</strong>
+          <span>Read-only table of students and their placement status. Can't edit — view only.</span>
+        </div>
+      </div>
+
+      <h3>Polish & Finalization</h3>
+      <div class="feature-grid">
+        <div class="feature-item" style="--phase-color:#fbbf24">
+          <strong>Responsive Design</strong>
+          <span>All pages work on mobile. Sidebar collapses. Tables scroll horizontally. Forms stack vertically.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#fbbf24">
+          <strong>Error Handling</strong>
+          <span>User-friendly error pages (404, access denied). Form validation feedback inline, not just alert().</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#fbbf24">
+          <strong>Flash Messages</strong>
+          <span>Session-based flash messages for success/error across page redirects (e.g. "Profile updated successfully").</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#fbbf24">
+          <strong>Security Audit</strong>
+          <span>Review all forms for XSS (htmlspecialchars output), SQL injection (prepared statements), CSRF basics.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#fbbf24">
+          <strong>README & Setup Docs</strong>
+          <span>Import schema, config instructions, default credentials, folder permissions note for uploads/.</span>
+        </div>
+        <div class="feature-item" style="--phase-color:#fbbf24">
+          <strong>Live Demo Run</strong>
+          <span>Full walkthrough: register student → profile → apply to drive → admin shortlists → rounds → placed.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- FOLDER STRUCTURE -->
+  <div class="section-block">
+    <h2><span class="section-num">04</span> Final Folder Structure</h2>
+    <div class="folder-tree">
+<span class="dir">placement-portal/</span>
+├── <span class="file">index.php</span>               <span class="comment">→ Redirect to login</span>
+├── <span class="file">login.php</span>
+├── <span class="file">register.php</span>
+├── <span class="file">logout.php</span>
+├── <span class="file">db.php</span>                  <span class="comment">→ DB connection</span>
+├── <span class="file">auth_guard.php</span>           <span class="comment">→ Session & role check</span>
+├── <span class="file">flash.php</span>               <span class="comment">→ Flash message helper</span>
+│
+├── <span class="dir">admin/</span>
+│   ├── <span class="file">dashboard.php</span>
+│   ├── <span class="file">companies.php</span>
+│   ├── <span class="file">drives.php</span>
+│   ├── <span class="file">drive_detail.php</span>
+│   ├── <span class="file">rounds.php</span>
+│   ├── <span class="file">students.php</span>
+│   ├── <span class="file">report.php</span>
+│   └── <span class="file">users.php</span>
+│
+├── <span class="dir">student/</span>
+│   ├── <span class="file">dashboard.php</span>
+│   ├── <span class="file">profile.php</span>
+│   ├── <span class="file">drives.php</span>
+│   ├── <span class="file">apply.php</span>
+│   └── <span class="file">my_applications.php</span>
+│
+├── <span class="dir">tpo/</span>
+│   └── <span class="file">dashboard.php</span>
+│
+├── <span class="dir">assets/</span>
+│   ├── <span class="dir">css/</span>
+│   │   ├── <span class="file">main.css</span>
+│   │   ├── <span class="file">admin.css</span>
+│   │   └── <span class="file">student.css</span>
+│   └── <span class="dir">js/</span>
+│       ├── <span class="file">main.js</span>
+│       └── <span class="file">charts.js</span>           <span class="comment">→ Chart.js configs</span>
+│
+├── <span class="dir">uploads/</span>
+│   ├── <span class="dir">resumes/</span>                <span class="comment">→ Student PDF uploads</span>
+│   └── <span class="dir">logos/</span>                  <span class="comment">→ Company logo uploads</span>
+│
+└── <span class="dir">sql/</span>
+    ├── <span class="file">schema.sql</span>
+    └── <span class="file">seed.sql</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- TECH SKILLS SUMMARY -->
+  <div class="section-block">
+    <h2><span class="section-num">05</span> Full Skills & Technologies Map</h2>
+    <div class="feature-grid">
+      <div class="feature-item" style="--phase-color:#f97316">
+        <strong>HTML5</strong>
+        <span>Semantic structure, forms with proper input types, file uploads, tables for data, accessibility attributes.</span>
+      </div>
+      <div class="feature-item" style="--phase-color:#60a5fa">
+        <strong>CSS3</strong>
+        <span>Custom properties (variables), Flexbox & Grid layouts, responsive breakpoints, animations, glass-morphism effects.</span>
+      </div>
+      <div class="feature-item" style="--phase-color:#fbbf24">
+        <strong>JavaScript</strong>
+        <span>Client-side form validation, Fetch API for AJAX status updates, Chart.js for TPO analytics, DOM manipulation for modals.</span>
+      </div>
+      <div class="feature-item" style="--phase-color:#a78bfa">
+        <strong>PHP 8+</strong>
+        <span>Sessions, prepared statements, password_hash/verify, file upload handling, include/require, role-based routing.</span>
+      </div>
+      <div class="feature-item" style="--phase-color:#38bdf8">
+        <strong>MySQL</strong>
+        <span>Normalized schema, FK constraints, ENUMs, JOINs across 4+ tables, GROUP BY aggregates for reports, UNIQUE constraints.</span>
+      </div>
+      <div class="feature-item" style="--phase-color:#34d399">
+        <strong>UX / UI Design</strong>
+        <span>Role-appropriate dashboards, flash message system, inline validation, responsive layouts, consistent color language for statuses.</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- FRONTEND DIRECTION SUMMARY -->
+  <div class="section-block">
+    <h2><span class="section-num">06</span> Frontend Design Direction</h2>
+
+    <div class="info-box design" style="margin-bottom:20px;">
+      <div class="info-box-title">🎨 Overall Aesthetic</div>
+      <p style="font-size:14px; color:var(--text);">
+        The portal should feel like a <strong>professional product, not a college project</strong>. Think dark navy base (#0c0f1a → #12172b surfaces), electric blue as the primary accent, and role-specific accent colors (green for student, red for admin, amber for TPO). Typography uses <strong>Syne</strong> for headings (authoritative, distinctive) and <strong>DM Sans</strong> for body text (clean, readable). Glassmorphism cards with subtle border glow, not flat Bootstrap defaults.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-item" style="--phase-color:#a78bfa">
+        <strong>Login / Auth Pages</strong>
+        <span>Centered card on a dark background with a subtle animated gradient mesh. Role selector tabs.</span>
+      </div>
+      <div class="feature-item" style="--phase-color:#4f8cff">
+        <strong>Student UI</strong>
+        <span>Drive cards in a responsive grid. Package shown prominently in a glowing badge. Status pills. Staggered load animation.</span>
+      </div>
+      <div class="feature-item" style="--phase-color:#f87171">
+        <strong>Admin UI</strong>
+        <span>Fixed sidebar with icon nav. Dense data tables with inline actions. AJAX modals for add/edit operations.</span>
+      </div>
+      <div class="feature-item" style="--phase-color:#fbbf24">
+        <strong>TPO UI</strong>
+        <span>Dashboard-first layout. Chart.js doughnut + bar charts. Dept filter tabs. Clean stat cards with large numbers.</span>
+      </div>
+      <div class="feature-item" style="--phase-color:#34d399">
+        <strong>Components</strong>
+        <span>Reusable flash message bar (slide-in from top). Confirm dialog before delete. Responsive tables with horizontal scroll on mobile.</span>
+      </div>
+      <div class="feature-item" style="--phase-color:#a78bfa">
+        <strong>Font Stack</strong>
+        <span>Syne (headings), DM Sans (UI text), DM Mono (code/labels/badges). Loaded from Google Fonts.</span>
+      </div>
+    </div>
+
+    <div class="info-box note" style="margin-top:8px;">
+      <div class="info-box-title">📌 Note for Finalization</div>
+      Frontend structure and component patterns are scaffolded now. Color palette, exact card layouts, and visual identity can be finalized with your team later — the CSS uses variables throughout so swapping themes is a single-file change.
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="border-top:1px solid var(--border); padding-top:32px; margin-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+    <div>
+      <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted);">College Placement Portal — PRD v1.0</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:4px;">Open Ended Experiment M4.01 · CO4</div>
+    </div>
+    <div style="font-family:'DM Mono',monospace; font-size:11px; color:var(--muted);">HTML · CSS · JS · PHP · MySQL</div>
+  </div>
+
+</div>
+</body>
+</html>

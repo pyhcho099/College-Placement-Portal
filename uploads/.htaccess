@@ -1,0 +1,27 @@
+# ──────────────────────────────────────────────────────
+# College Placement Portal — Upload Directory Security
+# File: uploads/.htaccess
+#
+# CRITICAL: This file prevents:
+#   1. Directory listing (seeing all uploaded files)
+#   2. Direct execution of PHP files in uploads/
+#   3. Serving any file type except PDF and images
+#
+# Resumes are served via view_resume.php (PHP proxy)
+# so users never have a direct URL to the file.
+# ──────────────────────────────────────────────────────
+
+# Disable directory listing
+Options -Indexes
+
+# Deny direct access to PHP files (prevents upload-based RCE)
+<FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|cgi|sh)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Only allow PDF and image files to be served
+<FilesMatch "\.(pdf|jpg|jpeg|png|gif)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>

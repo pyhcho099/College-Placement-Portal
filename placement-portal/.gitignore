@@ -1,0 +1,29 @@
+# College Placement Portal — .gitignore
+
+# ─── Uploaded files (never commit user files) ─────────
+uploads/resumes/*.pdf
+uploads/logos/*.jpg
+uploads/logos/*.jpeg
+uploads/logos/*.png
+
+# Keep the folders in git (with .gitkeep)
+!uploads/resumes/.gitkeep
+!uploads/logos/.gitkeep
+
+# ─── Environment / credentials ────────────────────────
+# If you move credentials to a .env file later:
+.env
+config.local.php
+
+# ─── OS files ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── IDE files ────────────────────────────────────────
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ─── PHP temp files ───────────────────────────────────
+*.log
